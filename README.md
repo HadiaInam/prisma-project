@@ -2,6 +2,49 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+### Prerequisites
+
+- Node.js 18+ 
+- PostgreSQL database
+- GitHub OAuth App credentials
+
+### Environment Setup
+
+1. Copy the `.env.example` file to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Fill in your environment variables:
+   - `DATABASE_URL`: Your PostgreSQL connection string
+   - `GITHUB_CLIENT_ID`: Your GitHub OAuth App Client ID
+   - `GITHUB_CLIENT_SECRET`: Your GitHub OAuth App Client Secret
+   - `AUTH_SECRET`: Generate a secret key using `openssl rand -base64 32`
+
+### GitHub OAuth Setup
+
+1. Go to GitHub Settings → Developer settings → OAuth Apps
+2. Click "New OAuth App"
+3. Fill in:
+   - **Application name**: Your app name
+   - **Homepage URL**: `http://localhost:3000` (for development)
+   - **Authorization callback URL**: `http://localhost:3000/api/auth/callback/github`
+4. Copy the Client ID and Client Secret to your `.env` file
+
+### Database Setup
+
+1. Run migrations:
+   ```bash
+   npx prisma migrate dev
+   ```
+
+2. Generate Prisma Client:
+   ```bash
+   npx prisma generate
+   ```
+
+### Running the Development Server
+
 First, run the development server:
 
 ```bash
